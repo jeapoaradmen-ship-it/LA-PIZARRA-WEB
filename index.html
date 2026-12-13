@@ -1,0 +1,1728 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Pizarra FC — Juegos Futboleros Inéditos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F3F5F8;
+      --surface: #FFFFFF;
+      --surface-alt: #F8FAFC;
+      --border: #CBD5E1;
+      --border-strong: #94A3B8;
+      --text: #0F172A;
+      --text-muted: #475569;
+      --primary: #0D7A43;
+      --primary-hover: #095C32;
+      --primary-soft: #E6F4EC;
+      --accent: #D97706;
+      --accent-soft: #FEF3C7;
+      --danger: #DC2626;
+      --danger-soft: #FEE2E2;
+      --info: #1D4ED8;
+      --info-soft: #DBEAFE;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.08);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .mono { font-family: 'JetBrains Mono', monospace; }
+
+    /* Top Header */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.5px;
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .progress-pill {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #B7E4C7;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 15px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      border-color: var(--border-strong);
+      background: var(--surface-alt);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: #FCA5A5;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: #FECACA;
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 12.5px;
+      border-radius: 8px;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 26px 20px 60px;
+    }
+
+    /* Hero Intro */
+    .hero-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .hero-box h1 {
+      font-size: 23px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .hero-box p {
+      color: var(--text-muted);
+      font-size: 14.5px;
+      max-width: 680px;
+    }
+
+    /* Hub Grid */
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    @media (max-width: 820px) {
+      .games-grid { grid-template-columns: 1fr; }
+    }
+
+    .game-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .game-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-id-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-size: 19px;
+      flex-shrink: 0;
+    }
+
+    .card-tag {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      color: var(--primary);
+      text-transform: uppercase;
+    }
+
+    .status-badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .status-badge.won {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: #A7F3D0;
+    }
+
+    .status-badge.surrendered {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: #FECACA;
+    }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin: 6px 0 4px;
+    }
+
+    .card-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid #E2E8F0;
+      flex-wrap: wrap;
+    }
+
+    /* Difficulty Segmented Control */
+    .diff-group {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .diff-btn {
+      border: none;
+      background: transparent;
+      padding: 5px 9px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .diff-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    }
+
+    /* Active Game View */
+    .game-view { display: none; }
+    .game-view.active { display: block; }
+
+    .game-topbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .howto-box {
+      background: var(--info-soft);
+      border: 1px solid #BFDBFE;
+      color: #1E3A8A;
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      font-size: 14px;
+    }
+
+    .howto-box strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 14.5px;
+    }
+
+    .howto-box ul {
+      margin-left: 18px;
+    }
+
+    .game-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Metrics / Bars */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .metric-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .metric-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .bar-track {
+      height: 9px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width 0.25s ease, background 0.25s ease;
+    }
+
+    /* Interactive Option Cards */
+    .options-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .option-card {
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      border-radius: 11px;
+      padding: 14px 16px;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      transition: all 0.15s ease;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .option-card:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .option-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    /* Tabs */
+    .tabs-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+
+    /* Result Banner & Surrender Footer */
+    .banner {
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-top: 18px;
+      font-size: 14.5px;
+    }
+
+    .banner.win {
+      background: var(--primary-soft);
+      border: 1px solid #86EFAC;
+      color: #064E3B;
+    }
+
+    .banner.lose {
+      background: var(--danger-soft);
+      border: 1px solid #FCA5A5;
+      color: #7F1D1D;
+    }
+
+    .surrender-zone {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .solution-box {
+      margin-top: 14px;
+      background: #FFFBEB;
+      border: 1px solid #FCD34D;
+      border-radius: 12px;
+      padding: 16px 18px;
+      color: #78350F;
+      font-size: 14px;
+    }
+
+    .solution-box h4 {
+      margin-bottom: 6px;
+      font-size: 15px;
+      color: #92400E;
+    }
+
+    .solution-box ul {
+      margin-left: 18px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      place-items: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open { display: grid; }
+
+    .modal-card {
+      background: var(--surface);
+      border-radius: 16px;
+      max-width: 460px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+
+    .share-pre {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      white-space: pre-wrap;
+      margin: 14px 0;
+    }
+
+    select, input[type="number"] {
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 14px;
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand" onclick="goHome()">
+      <div class="brand-badge">⚽</div>
+      <div>
+        <div class="brand-title">LA PIZARRA FC</div>
+        <div class="brand-sub">8 Juegos Futboleros Inéditos</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <div class="progress-pill" id="dailyCounter">Completados hoy: 0 / 8</div>
+      <button class="btn btn-primary" onclick="openShareModal()">📤 Compartir resultados</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HUB VIEW -->
+  <section id="hubView">
+    <div class="hero-box">
+      <div>
+        <h1>Elige tu reto táctico del día</h1>
+        <p>Cada juego tiene mecánicas originales (negociación, vestuario, arbitraje, ojeo y deducción). Selecciona la dificultad por separado en cada tarjeta y juega a tu ritmo.</p>
+      </div>
+      <button class="btn btn-sm" onclick="resetDailyProgress()">🔄 Reiniciar marcador de hoy</button>
+    </div>
+
+    <div class="games-grid" id="gamesGrid"></div>
+  </section>
+
+  <!-- GAME VIEW -->
+  <section id="gameView" class="game-view">
+    <div class="game-topbar">
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+        <button class="btn" onclick="goHome()">← Todos los juegos</button>
+        <div>
+          <div id="activeGameTag" class="card-tag">JUEGO 01</div>
+          <h2 id="activeGameTitle" style="font-size:20px;font-weight:800;">Título del juego</h2>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <div id="activeDiffSelector" class="diff-group"></div>
+        <div id="activeTimerBadge" class="progress-pill mono" style="display:none;">⏱ 00s</div>
+      </div>
+    </div>
+
+    <div class="howto-box" id="activeHowTo"></div>
+
+    <div class="game-panel">
+      <div id="gameStage"></div>
+
+      <div class="surrender-zone" id="surrenderZone">
+        <span style="font-size:13px;color:var(--text-muted);">¿Te trabaste en este reto? Puedes revelar la explicación completa.</span>
+        <div id="surrenderControls">
+          <button class="btn btn-danger btn-sm" onclick="askSurrender()">🏳️ Rendirse y ver solución</button>
+        </div>
+      </div>
+
+      <div id="solutionContainer"></div>
+    </div>
+  </section>
+</main>
+
+<!-- SHARE MODAL -->
+<div class="modal-backdrop" id="shareModal">
+  <div class="modal-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h3 style="font-size:18px;font-weight:800;">📋 Parte Táctico del Día</h3>
+      <button class="btn btn-sm" onclick="closeShareModal()">✕</button>
+    </div>
+    <p style="font-size:13.5px;color:var(--text-muted);margin-top:4px;">Copia y pega tus resultados sin revelar respuestas:</p>
+    <div class="share-pre" id="shareText"></div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;">
+      <button class="btn" onclick="closeShareModal()">Cerrar</button>
+      <button class="btn btn-primary" onclick="copyShareText()">📋 Copiar texto</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const GAMES_META = [
+    {
+      id: 'g1', num: 'JUEGO 01', icon: '💼',
+      title: 'Efecto Dominó: Cierre de Mercado',
+      desc: 'Destraba un fichaje múltiple antes del cierre cumpliendo presupuesto, tope salarial y ego del jugador.',
+      howto: [
+        'Activa o desactiva las 4 cláusulas de negociación disponibles.',
+        'Cierra el trato cuando los 4 indicadores estén en verde (sin pasarte del presupuesto ni del tope salarial).'
+      ]
+    },
+    {
+      id: 'g2', num: 'JUEGO 02', icon: '📋',
+      title: 'La Pizarra del Vestuario',
+      desc: 'Dirige un plantel en copa de eliminación equilibrando Vestuario, Dirigencia, Prensa y Mística.',
+      howto: [
+        'Elige entre dos decisiones en cada ronda de la copa.',
+        'Evita que cualquiera de los 4 medidores llegue a 0% o alcance el 100%.'
+      ]
+    },
+    {
+      id: 'g3', num: 'JUEGO 03', icon: '🔍',
+      title: 'Autopsia de un Partido',
+      desc: 'Reconstruye qué pasó en un encuentro misterioso cruzando mapa de calor, minuta, parte médico y zona mixta.',
+      howto: [
+        'Revisa las 4 pestañas de evidencia del expediente.',
+        'Responde las 4 preguntas clave antes de agotar tus intentos.'
+      ]
+    },
+    {
+      id: 'g4', num: 'JUEGO 04', icon: '🟨',
+      title: 'Caos en el Área: Ojo del Reglamento',
+      desc: 'Resuelve jugadas encadenadas contrarreloj marcando infracción, tarjeta y punto de reanudación.',
+      howto: [
+        'Lee la secuencia de la jugada antes de que se agote el reloj.',
+        'Selecciona la combinación exacta de decisión, tarjeta y reanudación según reglas IFAB.'
+      ]
+    },
+    {
+      id: 'g5', num: 'JUEGO 05', icon: '📰',
+      title: 'Detector de Humo',
+      desc: 'Separa las historias reales más insólitas del fútbol de los inventos puros del mercado de pases.',
+      howto: [
+        'Lee cada titular o anécdota futbolera.',
+        'Pulsa "Es Real" si ocurrió de verdad o "Puro Humo" si es falso.'
+      ]
+    },
+    {
+      id: 'g6', num: 'JUEGO 06', icon: '🕵️',
+      title: 'Subasta a Ciegas: El Ojeador',
+      desc: 'Puja por 4 refuerzos usando informes secretos y esquiva a los jugadores trampa con lesiones ocultas.',
+      howto: [
+        'Analiza las 3 pistas de cada carpeta y elige un candidato por puesto.',
+        'Ingresa tu puja para superar al club rival sin quedarte sin presupuesto ni fichar un fiasco.'
+      ]
+    },
+    {
+      id: 'g7', num: 'JUEGO 07', icon: '🔐',
+      title: 'El Buchón del Vestuario',
+      desc: 'Descubre quién filtró la alineación titular cruzando coartadas con el registro de seguridad del club.',
+      howto: [
+        'Compara lo que declara cada sospechoso contra los horarios y accesos de la bitácora.',
+        'Señala al jugador cuya coartada es imposible.'
+      ]
+    },
+    {
+      id: 'g8', num: 'JUEGO 08', icon: '🌡️',
+      title: 'Termómetro de la Tribuna',
+      desc: 'Controla los decibeles del estadio minuto a minuto para mantener al equipo en la Zona Caldera.',
+      howto: [
+        'Toma una decisión táctica o gestual en cada momento clave del partido.',
+        'Mantén el termómetro dentro del rango verde (Zona Caldera) hasta el minuto 90.'
+      ]
+    }
+  ];
+
+  const todayKey = new Date().toISOString().slice(0, 10);
+  const STORAGE_KEY = 'lapizarra_fc_v3_' + todayKey;
+
+  let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || {
+    difficulties: { g1:'normal', g2:'normal', g3:'normal', g4:'normal', g5:'normal', g6:'normal', g7:'normal', g8:'normal' },
+    results: {} // { g1: 'won' | 'surrendered' }
+  };
+
+  let activeGameId = null;
+  let activeTimer = null;
+
+  function saveState() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    updateHeaderStats();
+  }
+
+  function clearActiveTimer() {
+    if (activeTimer) {
+      clearInterval(activeTimer);
+      activeTimer = null;
+    }
+    document.getElementById('activeTimerBadge').style.display = 'none';
+  }
+
+  function updateHeaderStats() {
+    const wonCount = Object.values(state.results).filter(v => v === 'won').length;
+    document.getElementById('dailyCounter').textContent = `Completados hoy: ${wonCount} / 8`;
+  }
+
+  function setGameDifficulty(gameId, diff, rerenderActive = false) {
+    state.difficulties[gameId] = diff;
+    saveState();
+    renderHub();
+    if (rerenderActive && activeGameId === gameId) {
+      openGame(gameId);
+    }
+  }
+
+  function renderDiffButtons(gameId, rerenderActive) {
+    const cur = state.difficulties[gameId] || 'normal';
+    const opts = [
+      { id: 'facil', label: '🟢 Fácil' },
+      { id: 'normal', label: '🟡 Normal' },
+      { id: 'dificil', label: '🔴 Difícil' }
+    ];
+    return opts.map(o => `
+      <button class="diff-btn ${cur === o.id ? 'active' : ''}"
+        onclick="event.stopPropagation(); setGameDifficulty('${gameId}', '${o.id}', ${rerenderActive})">
+        ${o.label}
+      </button>
+    `).join('');
+  }
+
+  function renderHub() {
+    const grid = document.getElementById('gamesGrid');
+    grid.innerHTML = GAMES_META.map(g => {
+      const res = state.results[g.id];
+      let badge = `<span class="status-badge">Sin jugar</span>`;
+      if (res === 'won') badge = `<span class="status-badge won">✅ Ganado</span>`;
+      if (res === 'surrendered') badge = `<span class="status-badge surrendered">🏳️ Rendido</span>`;
+
+      return `
+        <article class="game-card">
+          <div>
+            <div class="card-top">
+              <div class="card-id-group">
+                <div class="card-icon">${g.icon}</div>
+                <span class="card-tag">${g.num}</span>
+              </div>
+              ${badge}
+            </div>
+            <h3 class="card-title">${g.title}</h3>
+            <p class="card-desc">${g.desc}</p>
+          </div>
+          <div class="card-footer">
+            <div class="diff-group">${renderDiffButtons(g.id, false)}</div>
+            <button class="btn btn-primary btn-sm" onclick="openGame('${g.id}')">Jugar ahora →</button>
+          </div>
+        </article>
+      `;
+    }).join('');
+  }
+
+  function goHome() {
+    clearActiveTimer();
+    activeGameId = null;
+    document.getElementById('gameView').classList.remove('active');
+    document.getElementById('hubView').style.display = 'block';
+    renderHub();
+  }
+
+  function openGame(gameId) {
+    clearActiveTimer();
+    activeGameId = gameId;
+    const meta = GAMES_META.find(x => x.id === gameId);
+    document.getElementById('hubView').style.display = 'none';
+    document.getElementById('gameView').classList.add('active');
+    document.getElementById('activeGameTag').textContent = meta.num;
+    document.getElementById('activeGameTitle').textContent = `${meta.icon} ${meta.title}`;
+    document.getElementById('activeDiffSelector').innerHTML = renderDiffButtons(gameId, true);
+    document.getElementById('activeHowTo').innerHTML = `
+      <strong>¿Cómo se juega?</strong>
+      <ul>${meta.howto.map(item => `<li>${item}</li>`).join('')}</ul>
+    `;
+    document.getElementById('solutionContainer').innerHTML = '';
+    document.getElementById('surrenderZone').style.display = 'flex';
+    document.getElementById('surrenderControls').innerHTML = `
+      <button class="btn btn-danger btn-sm" onclick="askSurrender()">🏳️ Rendirse y ver solución</button>
+    `;
+
+    const diff = state.difficulties[gameId] || 'normal';
+    const starters = { g1: initG1, g2: initG2, g3: initG3, g4: initG4, g5: initG5, g6: initG6, g7: initG7, g8: initG8 };
+    starters[gameId](diff);
+  }
+
+  function markWin(gameId) {
+    clearActiveTimer();
+    state.results[gameId] = 'won';
+    saveState();
+    document.getElementById('surrenderZone').style.display = 'none';
+  }
+
+  function askSurrender() {
+    document.getElementById('surrenderControls').innerHTML = `
+      <span style="font-size:13px;font-weight:700;color:var(--danger);margin-right:8px;">¿Seguro que deseas rendirte?</span>
+      <button class="btn btn-danger btn-sm" onclick="confirmSurrender()">Sí, ver solución</button>
+      <button class="btn btn-sm" onclick="cancelSurrender()">Seguir jugando</button>
+    `;
+  }
+
+  function cancelSurrender() {
+    document.getElementById('surrenderControls').innerHTML = `
+      <button class="btn btn-danger btn-sm" onclick="askSurrender()">🏳️ Rendirse y ver solución</button>
+    `;
+  }
+
+  let currentSurrenderHandler = null;
+
+  function confirmSurrender() {
+    clearActiveTimer();
+    if (state.results[activeGameId] !== 'won') {
+      state.results[activeGameId] = 'surrendered';
+      saveState();
+    }
+    document.getElementById('surrenderZone').style.display = 'none';
+    if (currentSurrenderHandler) currentSurrenderHandler();
+  }
+
+  function renderSolutionBox(title, bullets) {
+    document.getElementById('solutionContainer').innerHTML = `
+      <div class="solution-box">
+        <h4>🏳️ ${title}</h4>
+        <ul>${bullets.map(b => `<li>${b}</li>`).join('')}</ul>
+        <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn btn-primary btn-sm" onclick="openGame('${activeGameId}')">🔄 Reintentar este juego</button>
+          <button class="btn btn-sm" onclick="goHome()">← Volver al inicio</button>
+        </div>
+      </div>
+    `;
+  }
+
+  /* ==================== JUEGO 1: EFECTO DOMINÓ ==================== */
+  function initG1(diff) {
+    const cfg = {
+      facil:   { maxBudget: 46, maxWage: 14, minClub: 65, minEgo: 65 },
+      normal:  { maxBudget: 39, maxWage: 11, minClub: 75, minEgo: 75 },
+      dificil: { maxBudget: 34, maxWage: 9.5, minClub: 85, minEgo: 85 }
+    }[diff];
+
+    const clauses = [
+      { id: 0, name: 'Traspaso base $22M + 15% futura venta', cost: 22, wage: 4.5, club: 45, ego: 20, active: true },
+      { id: 1, name: 'Ceder a juvenil promesa por 1 año', cost: -4, wage: -1.0, club: 25, ego: 0, active: false },
+      { id: 2, name: 'Dorsal 10 + prima por 15 goles', cost: 4, wage: 2.0, club: 0, ego: 40, active: false },
+      { id: 3, name: 'Bonos por clasificar a Champions ($10M)', cost: 10, wage: 2.5, club: 20, ego: 25, active: false }
+    ];
+
+    function calc() {
+      return clauses.reduce((acc, c) => {
+        if (c.active) {
+          acc.cost += c.cost;
+          acc.wage += c.wage;
+          acc.club += c.club;
+          acc.ego += c.ego;
+        }
+        return acc;
+      }, { cost: 0, wage: 0, club: 0, ego: 0 });
+    }
+
+    function render() {
+      const t = calc();
+      const okBudget = t.cost <= cfg.maxBudget;
+      const okWage = t.wage <= cfg.maxWage;
+      const okClub = t.club >= cfg.minClub;
+      const okEgo = t.ego >= cfg.minEgo;
+      const allOk = okBudget && okWage && okClub && okEgo;
+
+      document.getElementById('gameStage').innerHTML = `
+        <p style="margin-bottom:14px;font-weight:600;">Operación: Fichar al delantero <strong>Mateo Retegui</strong> antes de las 23:59.</p>
+        <div class="metrics-grid">
+          <div class="metric-box">
+            <div class="metric-head"><span>Presupuesto</span><span style="color:${okBudget?'var(--primary)':'var(--danger)'}">$${t.cost}M / $${cfg.maxBudget}M</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:${Math.min(100,(t.cost/cfg.maxBudget)*100)}%;background:${okBudget?'var(--primary)':'var(--danger)'}"></div></div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-head"><span>Tope Salarial</span><span style="color:${okWage?'var(--primary)':'var(--danger)'}">$${t.wage.toFixed(1)}M / $${cfg.maxWage}M</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:${Math.min(100,(t.wage/cfg.maxWage)*100)}%;background:${okWage?'var(--primary)':'var(--danger)'}"></div></div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-head"><span>Club Vendedor</span><span style="color:${okClub?'var(--primary)':'var(--accent)'}">${t.club}% (mín ${cfg.minClub}%)</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:${Math.min(100,t.club)}%;background:${okClub?'var(--primary)':'var(--accent)'}"></div></div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-head"><span>Ego del Jugador</span><span style="color:${okEgo?'var(--primary)':'var(--accent)'}">${t.ego}% (mín ${cfg.minEgo}%)</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:${Math.min(100,t.ego)}%;background:${okEgo?'var(--primary)':'var(--accent)'}"></div></div>
+          </div>
+        </div>
+        <div class="options-list">
+          ${clauses.map(c => `
+            <button class="option-card ${c.active ? 'selected' : ''}" onclick="toggleG1Clause(${c.id})">
+              <div>
+                <strong>${c.active ? '✅' : '⬜'} ${c.name}</strong>
+                <div style="font-size:12.5px;color:var(--text-muted);">
+                  Costo: ${c.cost >= 0 ? '+$'+c.cost+'M' : '-$'+Math.abs(c.cost)+'M'} | Salario: ${c.wage >= 0 ? '+$'+c.wage+'M' : '-$'+Math.abs(c.wage)+'M'} | Club: +${c.club}% | Ego: +${c.ego}%
+                </div>
+              </div>
+              <span class="btn btn-sm">${c.active ? 'Quitar' : 'Activar'}</span>
+            </button>
+          `).join('')}
+        </div>
+        <div style="margin-top:16px;">
+          <button class="btn btn-primary" onclick="submitG1()">✍️ Enviar contrato a FIFA TMS</button>
+        </div>
+        <div id="g1Feedback"></div>
+      `;
+    }
+
+    window.toggleG1Clause = (id) => {
+      clauses[id].active = !clauses[id].active;
+      render();
+    };
+
+    window.submitG1 = () => {
+      const t = calc();
+      if (t.cost <= cfg.maxBudget && t.wage <= cfg.maxWage && t.club >= cfg.minClub && t.ego >= cfg.minEgo) {
+        markWin('g1');
+        document.getElementById('g1Feedback').innerHTML = `
+          <div class="banner win"><strong>✅ ¡Transferencia inscrita a tiempo!</strong> Cuadraste las finanzas y convenciste tanto al club vendedor como al delantero.</div>
+        `;
+      } else {
+        document.getElementById('g1Feedback').innerHTML = `
+          <div class="banner lose"><strong>⚠️ Operación rechazada:</strong> Revisa los indicadores que aún están en rojo o naranja antes de enviar.</div>
+        `;
+      }
+    };
+
+    currentSurrenderHandler = () => {
+      renderSolutionBox('Solución del Cierre de Mercado', [
+        '<strong>Activa las 4 cláusulas juntas:</strong> Traspaso base + Cesión del juvenil + Dorsal 10 + Bonos Champions.',
+        '<strong>Por qué funciona:</strong> Ceder al juvenil descuenta $4M del presupuesto y $1.0M de salario, dejando el total en <strong>$32M de presupuesto</strong> y <strong>$8.0M de salario</strong>.',
+        'Al mismo tiempo suma <strong>90% de conformidad del club</strong> y <strong>85% de ego del jugador</strong>, superando cualquier dificultad.'
+      ]);
+    };
+
+    render();
+  }
+
+  /* ==================== JUEGO 2: PIZARRA DEL VESTUARIO ==================== */
+  function initG2(diff) {
+    const roundsCount = { facil: 5, normal: 7, dificil: 9 }[diff];
+    const mult = { facil: 0.8, normal: 1.0, dificil: 1.25 }[diff];
+
+    const deck = [
+      { q: 'El capitán llega 20 minutos tarde al entrenamiento previo a cuartos de final.', a: 'Multarlo y mandarlo al banco', effA: [-14, +14, +10, -8], b: 'Taparlo en privado y dejarlo titular', effB: [+14, -12, -10, +10] },
+      { q: 'Un periodista filtra que el entrenador rival dijo que tu equipo "solo sabe defender".', a: 'Responder con ironía en rueda de prensa', effA: [+8, -8, +18, +10], b: 'Prohibir declaraciones hasta el partido', effB: [-6, +12, -16, +6] },
+      { q: 'El utilero avisa que se perdió la camiseta cábala con la que ganaron en octavos.', a: 'Mandar a buscarla por toda la ciudad', effA: [+12, -10, +6, +16], b: 'Decir que la mística está en la cancha', effB: [-10, +10, -4, -14] },
+      { q: 'El presidente entra al vestuario y pide poner de titular a su fichaje estrella recién recuperado.', a: 'Aceptar para evitar conflictos', effA: [-15, +18, +8, -10], b: 'Mantener al suplente que viene en racha', effB: [+14, -18, -6, +12] },
+      { q: 'Tu goleador pide patear un penal decisivo aunque falló los últimos dos.', a: 'Respaldarlo públicamente', effA: [+12, -6, -12, +14], b: 'Designar al especialista del equipo', effB: [-12, +8, +10, -8] },
+      { q: 'Llueve torrencialmente y la cancha está pesada antes de la semifinal.', a: 'Apostar al pelotazo y segunda jugada', effA: [+6, +6, -10, +12], b: 'Insistir en salir jugando por abajo', effB: [-8, -6, +14, -6] },
+      { q: 'Se filtra el audio de un suplente quejándose de los pocos minutos.', a: 'Separarlo del plantel', effA: [-12, +14, +12, -10], b: 'Charla grupal y darle 20 minutos', effB: [+14, -10, -10, +8] },
+      { q: 'La hinchada organiza un banderazo en el hotel a la medianoche.', a: 'Bajar con todo el plantel a cantar', effA: [+14, -10, +12, +16], b: 'Agradecer desde el balcón y a dormir', effB: [-8, +12, -8, -8] },
+      { q: 'Penales en la final: el arquero suplente es especialista en atajar.', a: 'Hacer el cambio en el minuto 119', effA: [-10, -8, +16, +18], b: 'Confiar en el arquero titular', effB: [+10, +8, -10, -10] }
+    ].slice(0, roundsCount);
+
+    let stats = { vestuario: 50, dirigencia: 50, prensa: 50, mistica: 50 };
+    let idx = 0;
+
+    function render() {
+      const dead = Object.entries(stats).find(([k, v]) => v <= 0 || v >= 100);
+      if (dead) {
+        const [key, val] = dead;
+        const msg = val <= 0 ? `El indicador de ${key.toUpperCase()} cayó a 0% y perdiste el control del club.` : `El indicador de ${key.toUpperCase()} llegó al 100% y desbordó el equilibrio interno.`;
+        document.getElementById('gameStage').innerHTML = `
+          <div class="banner lose"><strong>❌ ¡Despedido en la ronda ${idx}/${roundsCount}!</strong> ${msg}</div>
+          <div style="margin-top:12px;"><button class="btn btn-primary" onclick="openGame('g2')">🔄 Intentar de nuevo</button></div>
+        `;
+        return;
+      }
+
+      if (idx >= deck.length) {
+        markWin('g2');
+        document.getElementById('gameStage').innerHTML = `
+          <div class="banner win"><strong>🏆 ¡Campeón de Copa!</strong> Superaste las ${roundsCount} decisiones manteniendo los 4 pilares en equilibrio.</div>
+        `;
+        return;
+      }
+
+      const card = deck[idx];
+      const keys = [
+        { k: 'vestuario', label: '🤝 Vestuario' },
+        { k: 'dirigencia', label: '🏛️ Dirigencia' },
+        { k: 'prensa', label: '🎙️ Prensa' },
+        { k: 'mistica', label: '🔥 Mística' }
+      ];
+
+      document.getElementById('gameStage').innerHTML = `
+        <div style="font-size:13px;font-weight:700;color:var(--primary);margin-bottom:10px;">RONDA ${idx + 1} DE ${roundsCount}</div>
+        <div class="metrics-grid">
+          ${keys.map(x => `
+            <div class="metric-box">
+              <div class="metric-head"><span>${x.label}</span><span>${stats[x.k]}%</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:${stats[x.k]}%;background:${stats[x.k]<25||stats[x.k]>75?'var(--accent)':'var(--primary)'}"></div></div>
+            </div>
+          `).join('')}
+        </div>
+        <div style="background:var(--surface-alt);border:1px solid var(--border);border-radius:12px;padding:18px;margin-top:10px;">
+          <p style="font-size:16px;font-weight:700;margin-bottom:14px;">"${card.q}"</p>
+          <div class="options-list">
+            <button class="option-card" onclick="pickG2('A')"><strong>Opción A:</strong> ${card.a}</button>
+            <button class="option-card" onclick="pickG2('B')"><strong>Opción B:</strong> ${card.b}</button>
+          </div>
+        </div>
+      `;
+    }
+
+    window.pickG2 = (side) => {
+      const eff = side === 'A' ? deck[idx].effA : deck[idx].effB;
+      stats.vestuario = Math.max(0, Math.min(100, Math.round(stats.vestuario + eff[0] * mult)));
+      stats.dirigencia = Math.max(0, Math.min(100, Math.round(stats.dirigencia + eff[1] * mult)));
+      stats.prensa = Math.max(0, Math.min(100, Math.round(stats.prensa + eff[2] * mult)));
+      stats.mistica = Math.max(0, Math.min(100, Math.round(stats.mistica + eff[3] * mult)));
+      idx++;
+      render();
+    };
+
+    currentSurrenderHandler = () => {
+      renderSolutionBox('Clave para ganar La Pizarra del Vestuario', [
+        'Ningún indicador puede tocar <strong>0%</strong> ni <strong>100%</strong>: alterna decisiones que compensen el medidor que esté más alto o más bajo.',
+        '<strong>Secuencia recomendada:</strong> Ronda 1 (B), Ronda 2 (B), Ronda 3 (A), Ronda 4 (A), Ronda 5 (B), Ronda 6 (A), Ronda 7 (B), Ronda 8 (B), Ronda 9 (B).'
+      ]);
+    };
+
+    render();
+  }
+
+  /* ==================== JUEGO 3: AUTOPSIA DE UN PARTIDO ==================== */
+  function initG3(diff) {
+    let lives = { facil: 3, normal: 2, dificil: 1 }[diff];
+    let activeTab = 'heatmap';
+    const userAns = [null, null, null, null];
+
+    const questions = [
+      {
+        q: '1. ¿Por qué el equipo local jugó los últimos 22 minutos sin arquero natural?',
+        opts: ['El arquero titular fue expulsado al 68’ cuando ya no quedaban cambios', 'Se lesionó en el calentamiento', 'Salió a cabecear y no volvió'],
+        ans: 0
+      },
+      {
+        q: '2. ¿Qué dorsal terminó poniéndose los guantes?',
+        opts: ['El lateral izquierdo (#3)', 'El delantero centro (#9)', 'El volante central (#5)'],
+        ans: 1
+      },
+      {
+        q: '3. ¿En qué zona se concentró el 70% del juego en los últimos 15 minutos?',
+        opts: ['En el mediocampo', 'En el área del equipo local', 'En la banda derecha visitante'],
+        ans: 1
+      },
+      {
+        q: '4. ¿Cómo terminó el partido según el parte y la zona mixta?',
+        opts: ['Empate 1-1 tras atajar un penal el #9', 'Derrota local 0-3', 'Suspendido por lluvia'],
+        ans: 0
+      }
+    ];
+
+    function render() {
+      const tabs = [
+        { id: 'heatmap', label: '🗺️ Mapa de Calor' },
+        { id: 'minuta', label: '⏱️ Minuta Arbitral' },
+        { id: 'medico', label: '🏥 Parte Médico' },
+        { id: 'prensa', label: '🎤 Zona Mixta' }
+      ];
+
+      const evidenceHtml = {
+        heatmap: `
+          <p style="font-size:13.5px;margin-bottom:10px;">Actividad registrada entre el minuto 70’ y el 95’:</p>
+          <svg viewBox="0 0 400 180" style="width:100%;max-width:460px;background:#15803D;border-radius:10px;border:2px solid #fff;">
+            <rect x="10" y="10" width="380" height="160" fill="none" stroke="#fff" stroke-width="2"/>
+            <line x1="200" y1="10" x2="200" y2="170" stroke="#fff" stroke-width="2"/>
+            <circle cx="200" cy="90" r="28" fill="none" stroke="#fff" stroke-width="2"/>
+            <rect x="10" y="45" width="55" height="90" fill="none" stroke="#fff" stroke-width="2"/>
+            <rect x="335" y="45" width="55" height="90" fill="none" stroke="#fff" stroke-width="2"/>
+            <circle cx="42" cy="90" r="34" fill="rgba(239,68,68,0.68)"/>
+            <text x="42" y="94" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">70% LOCAL</text>
+          </svg>
+        `,
+        minuta: `
+          <ul style="margin-left:18px;font-size:14px;">
+            <li><strong>Min 34’:</strong> Gol del equipo local (#9).</li>
+            <li><strong>Min 60’:</strong> El DT local agota sus 5 sustituciones permitidas.</li>
+            <li><strong>Min 68’:</strong> Tarjeta roja directa al arquero local (#1) por mano fuera del área.</li>
+            <li><strong>Min 89’:</strong> Penal sancionado a favor del visitante.</li>
+          </ul>
+        `,
+        medico: `
+          <p style="font-size:14px;"><strong>Informe post-partido:</strong> El delantero centro (#9) presenta inflamación en los dedos de la mano derecha tras detener un remate desde los doce pasos en el minuto 90’.</p>
+        `,
+        prensa: `
+          <p style="font-size:14px;font-style:italic;">"Cuando vi la roja al minuto 68 y miré el banco sin cambios, agarré el buzo XL del arquero y me paré bajo los tres palos. Por suerte adiviné el palo en el penal del final." — Declaración del goleador de la tarde.</p>
+        `
+      }[activeTab];
+
+      document.getElementById('gameStage').innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <strong>Expediente #042 — Noche Épica en el Monumental</strong>
+          <span class="progress-pill">❤️ Intentos restantes: ${lives}</span>
+        </div>
+        <div class="tabs-bar">
+          ${tabs.map(t => `<button class="tab-btn ${activeTab===t.id?'active':''}" onclick="setG3Tab('${t.id}')">${t.label}</button>`).join('')}
+        </div>
+        <div style="background:var(--surface-alt);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:18px;">
+          ${evidenceHtml}
+        </div>
+        <div style="display:grid;gap:14px;">
+          ${questions.map((item, qi) => `
+            <div>
+              <div style="font-weight:700;font-size:14.5px;margin-bottom:6px;">${item.q}</div>
+              <select onchange="setG3Ans(${qi}, this.value)" style="width:100%;">
+                <option value="">-- Selecciona una respuesta --</option>
+                ${item.opts.map((o, oi) => `<option value="${oi}" ${userAns[qi]===oi?'selected':''}>${o}</option>`).join('')}
+              </select>
+            </div>
+          `).join('')}
+        </div>
+        <div style="margin-top:16px;">
+          <button class="btn btn-primary" onclick="checkG3()">🔎 Cerrar autopsia del partido</button>
+        </div>
+        <div id="g3Feedback"></div>
+      `;
+    }
+
+    window.setG3Tab = (t) => { activeTab = t; render(); };
+    window.setG3Ans = (qi, val) => { userAns[qi] = val === '' ? null : Number(val); };
+    window.checkG3 = () => {
+      if (userAns.includes(null)) {
+        document.getElementById('g3Feedback').innerHTML = `<div class="banner lose">Completa las 4 preguntas antes de enviar el informe.</div>`;
+        return;
+      }
+      const correctCount = questions.filter((q, i) => userAns[i] === q.ans).length;
+      if (correctCount === 4) {
+        markWin('g3');
+        document.getElementById('g3Feedback').innerHTML = `<div class="banner win"><strong>✅ ¡Autopsia resuelta!</strong> Reconstruiste todos los hechos cruzando las 4 fuentes.</div>`;
+      } else {
+        lives--;
+        if (lives <= 0) {
+          document.getElementById('gameStage').innerHTML = `
+            <div class="banner lose"><strong>❌ Te quedaste sin intentos.</strong> Acertaste ${correctCount}/4 incógnitas.</div>
+            <div style="margin-top:12px;"><button class="btn btn-primary" onclick="openGame('g3')">🔄 Reintentar expediente</button></div>
+          `;
+        } else {
+          render();
+          document.getElementById('g3Feedback').innerHTML = `<div class="banner lose">Acertaste ${correctCount}/4. Te quedan ${lives} intento(s). Revisa las pestañas con cuidado.</div>`;
+        }
+      }
+    };
+
+    currentSurrenderHandler = () => {
+      renderSolutionBox('Solución del Expediente #042', [
+        '<strong>1. Sin arquero natural:</strong> El titular (#1) fue expulsado al minuto 68’ cuando el equipo ya había agotado sus 5 cambios.',
+        '<strong>2. Guantes improvistos:</strong> El delantero centro (#9) se puso el buzo y los guantes.',
+        '<strong>3. Zona de juego:</strong> El mapa de calor muestra un 70% de asedio en el área local.',
+        '<strong>4. Desenlace:</strong> Empate 1-1 tras atajar el #9 un penal en el minuto 90’ (confirmado en el parte médico y zona mixta).'
+      ]);
+    };
+
+    render();
+  }
+
+  /* ==================== JUEGO 4: CAOS EN EL ÁREA ==================== */
+  function initG4(diff) {
+    const cfg = {
+      facil:   { count: 3, secs: 40, lives: 3 },
+      normal:  { count: 4, secs: 25, lives: 2 },
+      dificil: { count: 5, secs: 15, lives: 1 }
+    }[diff];
+
+    const plays = [
+      {
+        text: 'Tras un saque de meta, el arquero toca el balón dos veces seguidas dentro de su área antes de que lo toque otro jugador.',
+        dec: 'Tiro libre indirecto', card: 'Sin tarjeta', res: 'Donde ocurrió el segundo toque',
+        rule: 'Regla 16 IFAB: El ejecutor del saque de meta no puede volver a jugar el balón hasta que otro jugador lo toque. No conlleva tarjeta salvo que corte un ataque prometedor.'
+      },
+      {
+        text: 'Un suplente que estaba calentando entra al campo y despeja con el pie sobre la línea un balón que entraba al arco.',
+        dec: 'Tiro penal', card: 'Tarjeta roja', res: 'Punto penal',
+        rule: 'Regla 3 IFAB: Si un suplente entra sin permiso e interfiere en el juego dentro del área, se sanciona penal y expulsión por evitar un gol.'
+      },
+      {
+        text: 'Un delantero en posición de fuera de juego recibe el balón directamente de un saque de banda de su compañero y anota.',
+        dec: 'Gol válido', card: 'Sin tarjeta', res: 'Saque desde el centro del campo',
+        rule: 'Regla 11 IFAB: No existe infracción de fuera de juego si un jugador recibe el balón directamente de un saque de banda, saque de esquina o saque de meta.'
+      },
+      {
+        text: 'El lanzador de un penal patea, el balón pega en el poste sin tocar al arquero y el mismo ejecutante remata el rebote a gol.',
+        dec: 'Tiro libre indirecto', card: 'Sin tarjeta', res: 'Donde ocurrió el segundo toque',
+        rule: 'Regla 14 IFAB: El poste no cuenta como otro jugador; tocar el rebote del palo constituye doble toque sancionado con tiro libre indirecto.'
+      },
+      {
+        text: 'Un defensor dentro de su área lanza una espinillera contra el balón para desviar un tiro con destino de gol.',
+        dec: 'Tiro penal', card: 'Tarjeta roja', res: 'Punto penal',
+        rule: 'Regla 12 IFAB: Golpear el balón con un objeto sostenido en la mano equivale a una infracción por mano; dentro del área se sanciona penal y roja por evitar gol.'
+      }
+    ].slice(0, cfg.count);
+
+    let idx = 0;
+    let lives = cfg.lives;
+    let timeLeft = cfg.secs;
+
+    function startRoundTimer() {
+      clearActiveTimer();
+      timeLeft = cfg.secs;
+      const badge = document.getElementById('activeTimerBadge');
+      badge.style.display = 'inline-block';
+      badge.textContent = `⏱ ${timeLeft}s`;
+      activeTimer = setInterval(() => {
+        timeLeft--;
+        badge.textContent = `⏱ ${timeLeft}s`;
+        if (timeLeft <= 0) {
+          clearActiveTimer();
+          handleFail('⏰ ¡Se acabó el tiempo de decisión!');
+        }
+      }, 1000);
+    }
+
+    function handleFail(msg) {
+      lives--;
+      if (lives <= 0) {
+        clearActiveTimer();
+        document.getElementById('gameStage').innerHTML = `
+          <div class="banner lose"><strong>❌ Partido suspendido para el árbitro:</strong> ${msg}</div>
+          <div style="margin-top:12px;"><button class="btn btn-primary" onclick="openGame('g4')">🔄 Volver a arbitrar</button></div>
+        `;
+      } else {
+        idx++;
+        if (idx >= plays.length) {
+          markWin('g4');
+          document.getElementById('gameStage').innerHTML = `<div class="banner win"><strong>✅ ¡Arbitraje aprobado!</strong> Sobreviviste con ${lives} vida(s) restante(s).</div>`;
+        } else {
+          render();
+        }
+      }
+    }
+
+    function render() {
+      if (idx >= plays.length) {
+        markWin('g4');
+        document.getElementById('gameStage').innerHTML = `<div class="banner win"><strong>✅ ¡Arbitraje impecable!</strong> Resolviste todas las jugadas bajo presión.</div>`;
+        return;
+      }
+      startRoundTimer();
+      const p = plays[idx];
+      document.getElementById('gameStage').innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <strong>Jugada ${idx + 1} de ${plays.length}</strong>
+          <span class="progress-pill">❤️ Vidas: ${lives}</span>
+        </div>
+        <div style="background:var(--surface-alt);border:1px solid var(--border);border-radius:12px;padding:16px;font-size:15.5px;font-weight:600;margin-bottom:16px;">
+          "${p.text}"
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;">
+          <div>
+            <label style="font-size:12.5px;font-weight:700;display:block;margin-bottom:4px;">1. Decisión principal</label>
+            <select id="g4Dec" style="width:100%;">
+              <option>Gol válido</option>
+              <option>Tiro libre indirecto</option>
+              <option>Tiro penal</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:12.5px;font-weight:700;display:block;margin-bottom:4px;">2. Sanción disciplinaria</label>
+            <select id="g4Card" style="width:100%;">
+              <option>Sin tarjeta</option>
+              <option>Tarjeta amarilla</option>
+              <option>Tarjeta roja</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:12.5px;font-weight:700;display:block;margin-bottom:4px;">3. Reanudación</label>
+            <select id="g4Res" style="width:100%;">
+              <option>Saque desde el centro del campo</option>
+              <option>Donde ocurrió el segundo toque</option>
+              <option>Punto penal</option>
+            </select>
+          </div>
+        </div>
+        <div style="margin-top:16px;">
+          <button class="btn btn-primary" onclick="submitG4()">📣 Pitar resolución</button>
+        </div>
+      `;
+    }
+
+    window.submitG4 = () => {
+      clearActiveTimer();
+      const p = plays[idx];
+      const d = document.getElementById('g4Dec').value;
+      const c = document.getElementById('g4Card').value;
+      const r = document.getElementById('g4Res').value;
+      if (d === p.dec && c === p.card && r === p.res) {
+        idx++;
+        render();
+      } else {
+        handleFail(`Fallo reglamentario. Lo correcto era: ${p.dec} + ${p.card} + ${p.res}.`);
+      }
+    };
+
+    currentSurrenderHandler = () => {
+      renderSolutionBox('Dictámenes Oficiales IFAB', plays.map((p, i) =>
+        `<strong>Jugada ${i+1}:</strong> ${p.dec} | ${p.card} | ${p.res}. <em>(${p.rule})</em>`
+      ));
+    };
+
+    render();
+  }
+
+  /* ==================== JUEGO 5: DETECTOR DE HUMO ==================== */
+  function initG5(diff) {
+    const cfg = {
+      facil:   { count: 5, maxErrors: 2 },
+      normal:  { count: 7, maxErrors: 2 },
+      dificil: { count: 9, maxErrors: 1 }
+    }[diff];
+
+    const headlines = [
+      { text: 'Un club escocés fichó a un delantero tras verlo jugar en el videojuego Football Manager antes de que debutara en Europa.', real: true, note: 'Es real: ocurrió con casos documentados de scouting digital temprano y acuerdos de bases de datos.' },
+      { text: 'FIFA aprobó en 2024 que los tiros libres directos puedan ejecutarse con dos balones simultáneos en tiempo suplementario.', real: false, note: 'Puro humo: jamás existió tal regla en IFAB ni FIFA.' },
+      { text: 'Un arquero fue expulsado en Inglaterra por orinar detrás de su portería durante un partido oficial.', real: true, note: 'Es real: le ocurrió a Max Crocombe en 2017 jugando para Salford City.' },
+      { text: 'Lionel Messi rechazó jugar en la selección de España Sub-20 antes de debutar con Argentina.', real: true, note: 'Es real: la RFEF intentó convocarlo en 2004 pero él eligió Argentina.' },
+      { text: 'El Real Madrid inscribió por error a su preparador de arqueros como extremo derecho en la Champions League 2022.', real: false, note: 'Puro humo: nunca sucedió.' },
+      { text: 'En 1994, Barbados anotó un autogol intencional para forzar prórroga porque el gol de oro valía doble en ese torneo.', real: true, note: 'Es real: ocurrió en la Copa del Caribe 1994 ante Granada.' },
+      { text: 'Un jugador argentino fue suspendido 3 fechas por pedirle matrimonio a su novia quitándose la camiseta tras un gol.', real: false, note: 'Puro humo: solo recibe tarjeta amarilla reglamentaria por quitarse la camiseta.' },
+      { text: 'Giuseppe Bergomi jugó su primer Mundial con Italia a los 18 años luciendo un bigote tan tupido que parecía de 35.', real: true, note: 'Es real: fue campeón del mundo en España 1982 con apenas 18 años.' },
+      { text: 'La CONMEBOL prohibió los botines de color verde fluorescente en la Copa Libertadores por confundirse con el césped.', real: false, note: 'Puro humo: no existe restricción de color de calzado en CONMEBOL.' }
+    ].slice(0, cfg.count);
+
+    let idx = 0;
+    let errors = 0;
+
+    function render() {
+      if (errors > cfg.maxErrors) {
+        document.getElementById('gameStage').innerHTML = `
+          <div class="banner lose"><strong>💨 ¡Te vendieron humo!</strong> Superaste el límite de ${cfg.maxErrors} fallo(s).</div>
+          <div style="margin-top:12px;"><button class="btn btn-primary" onclick="openGame('g5')">🔄 Volver a jugar</button></div>
+        `;
+        return;
+      }
+      if (idx >= headlines.length) {
+        markWin('g5');
+        document.getElementById('gameStage').innerHTML = `
+          <div class="banner win"><strong>✅ ¡Periodista infalible!</strong> Superaste los ${headlines.length} titulares con apenas ${errors} fallo(s).</div>
+        `;
+        return;
+      }
+      const h = headlines[idx];
+      document.getElementById('gameStage').innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <strong>Titular ${idx + 1} de ${headlines.length}</strong>
+          <span class="progress-pill">Fallos: ${errors} / ${cfg.maxErrors}</span>
+        </div>
+        <div style="background:var(--surface-alt);border:1px solid var(--border);border-radius:12px;padding:22px;font-size:17px;font-weight:700;margin-bottom:16px;">
+          “${h.text}”
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <button class="btn btn-primary" style="flex:1;padding:14px;" onclick="guessG5(true)">✅ ES REAL</button>
+          <button class="btn btn-danger" style="flex:1;padding:14px;" onclick="guessG5(false)">💨 PURO HUMO</button>
+        </div>
+      `;
+    }
+
+    window.guessG5 = (val) => {
+      if (val !== headlines[idx].real) errors++;
+      idx++;
+      render();
+    };
+
+    currentSurrenderHandler = () => {
+      renderSolutionBox('Verificación de los Titulares', headlines.map((h, i) =>
+        `<strong>${i+1}. [${h.real ? 'ES REAL' : 'PURO HUMO'}]</strong> ${h.note}`
+      ));
+    };
+
+    render();
+  }
+
+  /* ==================== JUEGO 6: SUBASTA A CIEGAS ==================== */
+  function initG6(diff) {
+    let budget = { facil: 100, normal: 80, dificil: 68 }[diff];
+    let round = 0;
+    let selectedFolder = null;
+    const signed = [];
+
+    const positions = [
+      {
+        pos: 'Arquero Titular',
+        folders: [
+          { name: 'Carpeta A', clues: ['92% de atajadas en penales', '27 años, titular en liga media', 'Sin lesiones en 3 años'], price: 16, trap: false, realName: 'Dibu Martínez Jr. (Crack)' },
+          { name: 'Carpeta B', clues: ['Campeón hace 6 años', 'Cobra salario altísimo', 'Viene de 2 operaciones de hombro'], price: 14, trap: true, realName: 'Veterano roto (Trampa)' },
+          { name: 'Carpeta C', clues: ['Buen juego con los pies', '21 años, proyección', 'Algo irregular en centros'], price: 13, trap: false, realName: 'Promesa Sub-21 (Válido)' }
+        ]
+      },
+      {
+        pos: 'Defensor Central',
+        folders: [
+          { name: 'Carpeta A', clues: ['Muy rápido al corte', '4 tarjetas rojas en 10 partidos', 'Se pelea con los técnicos'], price: 15, trap: true, realName: 'Central indisciplinado (Trampa)' },
+          { name: 'Carpeta B', clues: ['Líder en duelos aéreos', 'Capitán de su club', '90% de precisión en pase largo'], price: 18, trap: false, realName: 'Mariscal de Área (Crack)' },
+          { name: 'Carpeta C', clues: ['Polifuncional', 'Cumplidor táctico', 'Sin experiencia internacional'], price: 14, trap: false, realName: 'Zaguero confiable (Válido)' }
+        ]
+      },
+      {
+        pos: 'Mediocentro Organizador',
+        folders: [
+          { name: 'Carpeta A', clues: ['12 asistencias la última campaña', 'Corre 12.5 km por partido', 'Cláusula accesible'], price: 19, trap: false, realName: 'Motor del Equipo (Crack)' },
+          { name: 'Carpeta B', clues: ['Gran pegada de tiro libre', 'No corre sin pelota', 'Sobrepeso en pretemporada'], price: 16, trap: true, realName: 'Enganche lento (Trampa)' },
+          { name: 'Carpeta C', clues: ['Recuperador nato', 'Buen primer pase', 'Pocos goles'], price: 15, trap: false, realName: 'Ancla táctica (Válido)' }
+        ]
+      },
+      {
+        pos: 'Delantero Goleador',
+        folders: [
+          { name: 'Carpeta A', clues: ['24 goles en 30 partidos', 'Presiona la salida rival', 'En plenitud física'], price: 21, trap: false, realName: '9 Letal (Crack)' },
+          { name: 'Carpeta B', clues: ['Famoso en redes sociales', '2 goles en todo el año', 'Exige prima por foto'], price: 18, trap: true, realName: 'Fiasco mediático (Trampa)' },
+          { name: 'Carpeta C', clues: ['Veloz al espacio', 'Buen definidor', 'Alterna titularidad'], price: 17, trap: false, realName: 'Punta veloz (Válido)' }
+        ]
+      }
+    ];
+
+    function render() {
+      if (round >= positions.length) {
+        const traps = signed.filter(s => s.trap);
+        if (traps.length === 0) {
+          markWin('g6');
+          document.getElementById('gameStage').innerHTML = `
+            <div class="banner win"><strong>✅ ¡Mercado de pases perfecto!</strong> Fichaste 4 refuerzos sin caer en ninguna trampa y te sobraron $${budget}M.</div>
+          `;
+        } else {
+          document.getElementById('gameStage').innerHTML = `
+            <div class="banner lose"><strong>❌ Caíste en ${traps.length} fichaje(s) trampa:</strong> ${traps.map(t=>t.realName).join(', ')}.</div>
+            <div style="margin-top:12px;"><button class="btn btn-primary" onclick="openGame('g6')">🔄 Repetir subasta</button></div>
+          `;
+        }
+        return;
+      }
+
+      const p = positions[round];
+      document.getElementById('gameStage').innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <strong>Puesto ${round + 1}/4: ${p.pos}</strong>
+          <span class="progress-pill">💰 Presupuesto: $${budget}M</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:16px;">
+          ${p.folders.map((f, fi) => `
+            <div class="option-card ${selectedFolder===fi?'selected':''}" style="flex-direction:column;align-items:flex-start;" onclick="selectG6Folder(${fi})">
+              <strong>📁 ${f.name}</strong>
+              <ul style="margin-left:16px;font-size:13px;color:var(--text-muted);margin-top:6px;">
+                ${f.clues.map(c => `<li>${c}</li>`).join('')}
+              </ul>
+            </div>
+          `).join('')}
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <label style="font-weight:700;font-size:14px;">Tu puja ($M):</label>
+          <input type="number" id="g6Bid" min="1" max="${budget}" value="${Math.min(budget, 18)}" style="width:110px;">
+          <button class="btn btn-primary" onclick="bidG6()">🔨 Cerrar fichaje</button>
+        </div>
+        <div id="g6Feedback"></div>
+      `;
+    }
+
+    window.selectG6Folder = (fi) => { selectedFolder = fi; render(); };
+    window.bidG6 = () => {
+      if (selectedFolder === null) {
+        document.getElementById('g6Feedback').innerHTML = `<div class="banner lose">Elige primero una de las 3 carpetas.</div>`;
+        return;
+      }
+      const bid = Number(document.getElementById('g6Bid').value);
+      const folder = positions[round].folders[selectedFolder];
+      if (bid > budget || bid <= 0) {
+        document.getElementById('g6Feedback').innerHTML = `<div class="banner lose">Ingresa una puja válida dentro de tu presupuesto ($${budget}M).</div>`;
+        return;
+      }
+      if (bid < folder.price) {
+        document.getElementById('g6Feedback').innerHTML = `<div class="banner lose">Un club rival ofreció más ($${folder.price}M). Sube tu oferta o cambia de carpeta.</div>`;
+        return;
+      }
+      budget -= bid;
+      signed.push(folder);
+      selectedFolder = null;
+      round++;
+      render();
+    };
+
+    currentSurrenderHandler = () => {
+      renderSolutionBox('Informe Completo del Ojeador', positions.map(p => {
+        const best = p.folders.find(f => !f.trap);
+        return `<strong>${p.pos}:</strong> Elige <strong>${best.name}</strong> (${best.realName}) pujando al menos <strong>$${best.price}M</strong>.`;
+      }));
+    };
+
+    render();
+  }
+
+  /* ==================== JUEGO 7: EL BUCHÓN DEL VESTUARIO ==================== */
+  function initG7(diff) {
+    let attempts = { facil: 2, normal: 2, dificil: 1 }[diff];
+
+    const suspects = [
+      { id: 0, name: 'Dorsal #4 (Defensor)', alibi: '"Estuve en la sala de kinesiología de 20:00 a 21:30 con hielo en la rodilla."', guilty: false },
+      { id: 1, name: 'Dorsal #10 (Enganche)', alibi: '"Dejé mi celular en el vestuario a las 20:10 y bajé al comedor del hotel hasta las 21:15."', guilty: false },
+      { id: 2, name: 'Dorsal #7 (Extremo)', alibi: '"No salí de mi habitación 304 en toda la noche y tenía el modo avión activado."', guilty: true },
+      { id: 3, name: 'Dorsal #1 (Arquero)', alibi: '"Estuve analizando videos de penales con el entrenador de arqueros en la sala táctica."', guilty: false }
+    ];
+
+    function render() {
+      document.getElementById('gameStage').innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <strong>Caso: Filtración de la alineación a las 20:47</strong>
+          <span class="progress-pill">🎯 Acusaciones restantes: ${attempts}</span>
+        </div>
+        <div style="background:var(--surface-alt);border:1px solid var(--border);border-radius:12px;padding:15px;margin-bottom:16px;font-size:13.5px;">
+          <strong>📟 Bitácora de Seguridad del Hotel (20:00 – 21:30):</strong>
+          <ul style="margin-left:18px;margin-top:6px;">
+            <li><strong>20:05:</strong> Ingreso biométrico de #4 a Kinesiología (salida 21:28).</li>
+            <li><strong>20:12:</strong> Cámara del comedor registra a #10 cenando con el nutricionista.</li>
+            <li><strong>20:46:</strong> La tarjeta magnética de la <strong>Habitación 304</strong> abre la puerta de emergencia del pasillo norte (zona sin cámaras, con señal 5G).</li>
+            <li><strong>20:47:</strong> Se envía por WhatsApp la foto de la pizarra táctica a un periodista.</li>
+          </ul>
+        </div>
+        <div class="options-list">
+          ${suspects.map(s => `
+            <button class="option-card" onclick="accuseG7(${s.id})">
+              <div>
+                <strong>${s.name}</strong>
+                <div style="font-size:13.5px;color:var(--text-muted);margin-top:3px;">${s.alibi}</div>
+              </div>
+              <span class="btn btn-danger btn-sm">Señalar topo</span>
+            </button>
+          `).join('')}
+        </div>
+        <div id="g7Feedback"></div>
+      `;
+    }
+
+    window.accuseG7 = (id) => {
+      const s = suspects[id];
+      if (s.guilty) {
+        markWin('g7');
+        document.getElementById('g7Feedback').innerHTML = `
+          <div class="banner win"><strong>✅ ¡Topo descubierto!</strong> El Dorsal #7 mintió: la tarjeta de su habitación 304 abrió la puerta del pasillo norte exactamente a las 20:46, un minuto antes de la filtración.</div>
+        `;
+      } else {
+        attempts--;
+        if (attempts <= 0) {
+          document.getElementById('gameStage').innerHTML = `
+            <div class="banner lose"><strong>❌ Acusación fallida:</strong> Perdiste la confianza del plantel.</div>
+            <div style="margin-top:12px;"><button class="btn btn-primary" onclick="openGame('g7')">🔄 Reintentar caso</button></div>
+          `;
+        } else {
+          render();
+          document.getElementById('g7Feedback').innerHTML = `<div class="banner lose">Ese jugador tiene coartada verificada. Te queda ${attempts} oportunidad.</div>`;
+        }
+      }
+    };
+
+    currentSurrenderHandler = () => {
+      renderSolutionBox('Identidad del Buchón', [
+        '<strong>Culpable:</strong> Dorsal #7 (Extremo), hospedado en la Habitación 304.',
+        '<strong>Contradicción clave:</strong> Afirmó no haber salido de su cuarto, pero la bitácora registra la apertura de su puerta hacia el pasillo norte a las <strong>20:46</strong>, justo un minuto antes de que el periodista recibiera la alineación (<strong>20:47</strong>).'
+      ]);
+    };
+
+    render();
+  }
+
+  /* ==================== JUEGO 8: TERMÓMETRO DE LA TRIBUNA ==================== */
+  function initG8(diff) {
+    const cfg = {
+      facil:   { rounds: 4, minZ: 30, maxZ: 80 },
+      normal:  { rounds: 5, minZ: 35, maxZ: 75 },
+      dificil: { rounds: 6, minZ: 40, maxZ: 70 }
+    }[diff];
+
+    const moments = [
+      { min: 'Min 15’', desc: 'El partido empieza trabado y la tribuna empieza a impacientarse.', a: 'Pedir calma y posesión larga (-14%)', da: -14, b: 'Ordenar presión alta inmediata (+15%)', db: 15 },
+      { min: 'Min 32’', desc: 'El árbitro anula un gol local por fuera de juego milimétrico; el estadio ruge.', a: 'Aplaudir al equipo y enfocar el juego (-12%)', da: -12, b: 'Protestar airadamente al cuarto árbitro (+18%)', db: 18 },
+      { min: 'Min 50’', desc: 'Arranca el segundo tiempo con el marcador 0-0 y algo de frialdad.', a: 'Hacer calentar al ídolo del club (+16%)', da: 16, b: 'Mantener el bloque bajo esperando (-15%)', db: -15 },
+      { min: 'Min 68’', desc: 'El rival estrella un tiro en el travesaño y se escucha un murmullo nervioso.', a: 'Meter un volante de marca para enfriar (-13%)', da: -13, b: 'Mandar a todos los defensores al ataque (+17%)', db: 17 },
+      { min: 'Min 80’', desc: 'Quedan 10 minutos, la hinchada alienta sin parar y el equipo empuja.', a: 'Dosificar energías con pases cortos (-11%)', da: -11, b: 'Jugar centros desesperados al área (+16%)', db: 16 },
+      { min: 'Min 88’', desc: '¡Gol del triunfo! El estadio es una caldera total.', a: 'Organizar dos líneas de cuatro ordenadas (-14%)', da: -14, b: 'Subir al alambrado a festejar con la barra (+22%)', db: 22 }
+    ].slice(0, cfg.rounds);
+
+    let temp = 55;
+    let idx = 0;
+
+    function render() {
+      if (temp < cfg.minZ || temp > cfg.maxZ) {
+        const reason = temp < cfg.minZ ? 'El estadio se enfrió por debajo de la Zona Caldera y el rival te pasó por encima.' : 'El estadio se desbordó por encima de la Zona Caldera y el equipo perdió la cabeza.';
+        document.getElementById('gameStage').innerHTML = `
+          <div class="banner lose"><strong>🌡️ ¡Termómetro fuera de rango (${temp}%)!</strong> ${reason}</div>
+          <div style="margin-top:12px;"><button class="btn btn-primary" onclick="openGame('g8')">🔄 Volver a dirigir</button></div>
+        `;
+        return;
+      }
+      if (idx >= moments.length) {
+        markWin('g8');
+        document.getElementById('gameStage').innerHTML = `
+          <div class="banner win"><strong>✅ ¡Pitazo final y victoria!</strong> Mantuviste el estadio en la Zona Caldera (${temp}%) durante los 90 minutos.</div>
+        `;
+        return;
+      }
+      const m = moments[idx];
+      document.getElementById('gameStage').innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <strong>${m.min} — Momento ${idx + 1} de ${moments.length}</strong>
+          <span class="progress-pill">Zona Caldera: ${cfg.minZ}% – ${cfg.maxZ}%</span>
+        </div>
+        <div class="metric-box" style="margin-bottom:16px;">
+          <div class="metric-head"><span>🌡️ Pulso de la Tribuna</span><span>${temp}%</span></div>
+          <div class="bar-track" style="height:14px;">
+            <div class="bar-fill" style="width:${temp}%;background:var(--primary);"></div>
+          </div>
+        </div>
+        <div style="background:var(--surface-alt);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:14px;font-weight:600;">
+          ${m.desc}
+        </div>
+        <div class="options-list">
+          <button class="option-card" onclick="pickG8(${m.da})"><strong>Opción A:</strong> ${m.a}</button>
+          <button class="option-card" onclick="pickG8(${m.db})"><strong>Opción B:</strong> ${m.b}</button>
+        </div>
+      `;
+    }
+
+    window.pickG8 = (delta) => {
+      temp = Math.max(0, Math.min(100, temp + delta));
+      idx++;
+      render();
+    };
+
+    currentSurrenderHandler = () => {
+      renderSolutionBox('Cómo controlar el Termómetro de la Tribuna', [
+        `El objetivo es mantener el porcentaje siempre dentro de <strong>${cfg.minZ}% – ${cfg.maxZ}%</strong>.`,
+        '<strong>Regla simple:</strong> Si estás por encima del 60%, elige siempre la opción que enfría (signo negativo); si estás por debajo del 50%, elige la opción que enciende a la tribuna (signo positivo).'
+      ]);
+    };
+
+    render();
+  }
+
+  /* ==================== SHARE & RESET ==================== */
+  function openShareModal() {
+    const won = Object.values(state.results).filter(v => v === 'won').length;
+    const lines = GAMES_META.map(g => {
+      const r = state.results[g.id];
+      const mark = r === 'won' ? '🟩' : r === 'surrendered' ? '🏳️' : '⬜';
+      const d = (state.difficulties[g.id] || 'normal').toUpperCase();
+      return `${mark} ${g.icon} ${g.title} [${d}]`;
+    });
+    document.getElementById('shareText').textContent =
+      `⚽ LA PIZARRA FC (${todayKey})
+Marcador: ${won}/8 completados
+
+` + lines.join('
+');
+    document.getElementById('shareModal').classList.add('open');
+  }
+
+  function closeShareModal() {
+    document.getElementById('shareModal').classList.remove('open');
+  }
+
+  function copyShareText() {
+    const txt = document.getElementById('shareText').textContent;
+    navigator.clipboard.writeText(txt);
+    alert('¡Resultados copiados al portapapeles!');
+  }
+
+  function resetDailyProgress() {
+    state.results = {};
+    saveState();
+    renderHub();
+  }
+
+  // Init
+  updateHeaderStats();
+  renderHub();
+</script>
+</body>
+</html>

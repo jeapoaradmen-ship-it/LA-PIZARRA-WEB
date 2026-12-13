@@ -1,0 +1,10 @@
+# Sistemas operativos y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Dependencias y entornos locales
+node_modules/
+.env
+.env.local
